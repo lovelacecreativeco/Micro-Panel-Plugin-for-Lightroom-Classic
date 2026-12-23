@@ -1,4 +1,9 @@
-# Micro Color Panel for Lightroom Classic
+# DaVinci Resolve Micro Panel Lightroom Plugin
+
+> Unofficial. Not made, endorsed or supported by Blackmagic Design or Adobe.
+>
+> Built on [ra100's micro-color-panel-controller](https://github.com/ra100/micro-color-panel-controller), which worked out how to talk to the
+> panel. See [Credits](#credits).
 
 Use the DaVinci Resolve Micro Color Panel in Lightroom Classic, and change what every
 knob, ring, trackball and key does in a visual editor.
@@ -19,7 +24,8 @@ tried yet: macOS, and every mask command.
 
 ## Install
 
-Needs Lightroom Classic 11 or newer and Python 3.9 or newer.
+Needs Lightroom Classic 11 or newer and Python 3.9 or newer. Download this repository with
+**Code > Download ZIP** and unpack it somewhere permanent, or clone it.
 
 1. In Lightroom: **File > Plug-in Manager > Add**, and choose `MicroPanel.lrplugin` in this
    folder. Leave it here: the plug-in starts `start-bridge.cmd` next to it.
@@ -87,5 +93,20 @@ Layouts and settings are JSON files in `~/.micro-panel-lightroom`, with `bridge.
 
 `python tests/demo.py` runs the editor against a simulated Lightroom, no hardware needed.
 Tests (`pip install pytest lupa hidapi`, then `python -m pytest tests`) run the real plug-in
-code in Lua 5.1 and replay `data/davinci_interaction_capture.pcapng` through the whole chain.
+code in Lua 5.1 and replay `tests/data/davinci_interaction_capture.pcapng` through the whole chain.
 See [PROTOCOL.md](PROTOCOL.md) for the panel's reports.
+
+## Credits
+
+- **[ra100](https://github.com/ra100/micro-color-panel-controller)** reverse-engineered the panel and published the notes and the USB recording
+  this plug-in was built from. The recording in `tests/data` is theirs. For Blender, or to
+  build something else for the panel, start there.
+- The plug-in, bridge and layout editor were written for this project with help from Claude.
+
+## License
+
+[MIT](LICENSE). The USB recording is by ra100, also MIT: see [tests/data](tests/data/README.md).
+
+DaVinci Resolve and Blackmagic Design are trademarks of Blackmagic Design Pty Ltd. Adobe,
+Lightroom and Photoshop are trademarks of Adobe Inc. They are used here only to say what this
+works with.

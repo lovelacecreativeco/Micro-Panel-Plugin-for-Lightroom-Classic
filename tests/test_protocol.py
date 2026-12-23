@@ -1,4 +1,4 @@
-"""Decodes the real USB capture shipped in data/."""
+"""Decodes the real USB capture shipped in tests/data/."""
 
 import struct
 from collections import Counter
@@ -6,7 +6,7 @@ from pathlib import Path
 
 from micropanel import protocol as P
 
-CAPTURE = Path(__file__).resolve().parents[2] / "data" / "davinci_interaction_capture.pcapng"
+CAPTURE = Path(__file__).resolve().parent / "data" / "davinci_interaction_capture.pcapng"
 
 
 def panel_packets():

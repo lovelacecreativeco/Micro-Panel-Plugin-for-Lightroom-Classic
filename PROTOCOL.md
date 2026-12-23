@@ -1,6 +1,7 @@
 # Panel protocol
 
-Decoded from `data/davinci_interaction_capture.pcapng` (Resolve on Linux, USB). VID `1edb`,
+Decoded from ra100's recording, `tests/data/davinci_interaction_capture.pcapng` (Resolve on Linux,
+USB), starting from the notes in [their repository](https://github.com/ra100/micro-color-panel-controller). VID `1edb`,
 PID `da0f`, HID on interface 2. Integers are little endian.
 
 | Report | Direction | Body |
@@ -23,14 +24,14 @@ Button bits 0-11 are the knob pushes, 12-51 the keys, in the order of `BUTTONS` 
 Same product id. Trackball movement (`05`), battery (`08`) and `0a 01` work as over USB. Each
 feature report took 30-210 ms on one Windows 11 PC, so never send them from the thread that reads.
 
-## Differences from the earlier notes in this repository
+## Differences from ra100's notes
 
 - **All three trackballs and rings report over USB.** The notes call the right trackball and
   the center ring unconnected because single bytes of the int32 values were read as axes.
 - **All 12 knobs report**, not 6, for the same reason.
 - **No authentication is visible.** Resolve only repeats `0a 01`, which probably explains the
   disconnections the notes put down to authentication.
-- The numbers in `davinci_panel_mapping.json` are the bit index plus 8.
+- The numbers in their `davinci_panel_mapping.json` are the bit index plus 8.
 
 ## Not known yet
 

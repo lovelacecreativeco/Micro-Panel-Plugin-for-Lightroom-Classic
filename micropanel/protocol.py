@@ -1,4 +1,4 @@
-"""Wire format of the Micro Color Panel, decoded from data/davinci_interaction_capture.pcapng.
+"""Wire format of the Micro Color Panel, decoded from tests/data/davinci_interaction_capture.pcapng.
 
 Input reports (interrupt IN):
   0x02  8 bytes   button bitmap, little endian; bit n = BUTTONS[n]
