@@ -1,4 +1,4 @@
-# DaVinci Resolve Micro Panel Lightroom Plugin
+# Micro Panel Plugin for Lightroom Classic
 
 > Unofficial. Not made, endorsed or supported by Blackmagic Design or Adobe.
 >
